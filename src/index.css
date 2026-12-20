@@ -1,0 +1,157 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Default: Warm Alabaster Paper Editorial Light Theme */
+  :root {
+    color-scheme: light;
+    --bg: 247 245 240;           /* #F7F5F0 warm porcelain canvas */
+    --bg-deep: 235 231 222;      /* #EBE7DE footer / recessed tone */
+    --bg-alt: 240 237 229;       /* #F0EDE5 alternating section tint */
+    --surface: 255 255 255;      /* #FFFFFF crisp card paper */
+    --surface-soft: 243 240 234; /* #F3F0EA subtle pill / input bg */
+
+    --ink: 18 22 29;             /* #12161D deep charcoal ink */
+    --ink-muted: 58 67 80;       /* #3A4350 crisp high-contrast body graphite */
+    --ink-subtle: 89 98 112;     /* #596270 WCAG AA readable metadata gray */
+
+    --accent: 13 118 110;        /* #0D766E architectural teal-emerald */
+    --accent-bright: 15 148 136; /* #0F9488 */
+    --brass: 176 98 22;          /* #B06216 warm terracotta brass */
+
+    --hairline: rgba(20, 24, 31, 0.09);
+    --hairline-strong: rgba(20, 24, 31, 0.17);
+    --grid-line: rgba(20, 24, 31, 0.045);
+    --dot-color: rgba(20, 24, 31, 0.14);
+
+    --shadow-editorial: 0 1px 2px rgba(20, 24, 31, 0.04), 0 14px 36px -14px rgba(20, 24, 31, 0.09);
+    --shadow-console: 0 24px 60px -18px rgba(15, 23, 35, 0.28), 0 2px 8px rgba(15, 23, 35, 0.08);
+  }
+
+  /* Optional Toggle: Refined Deep Slate Theme (warmer & richer than pitch black) */
+  .dark {
+    color-scheme: dark;
+    --bg: 16 21 29;              /* #10151D midnight slate */
+    --bg-deep: 12 16 22;         /* #0C1016 */
+    --bg-alt: 21 27 37;          /* #151B25 */
+    --surface: 26 34 46;         /* #1A222E */
+    --surface-soft: 32 42 56;    /* #202A38 */
+
+    --ink: 242 240 235;          /* #F2F0EB warm alabaster */
+    --ink-muted: 174 183 197;    /* #AEB7C5 */
+    --ink-subtle: 128 139 156;   /* #808B9C */
+
+    --accent: 52 211 153;        /* #34D399 signal emerald */
+    --accent-bright: 16 185 129; /* #10B981 */
+    --brass: 226 168 91;         /* #E2A85B warm amber */
+
+    --hairline: rgba(242, 240, 235, 0.09);
+    --hairline-strong: rgba(242, 240, 235, 0.18);
+    --grid-line: rgba(242, 240, 235, 0.04);
+    --dot-color: rgba(242, 240, 235, 0.12);
+
+    --shadow-editorial: 0 1px 2px rgba(0, 0, 0, 0.25), 0 18px 40px -20px rgba(0, 0, 0, 0.5);
+    --shadow-console: 0 24px 60px -18px rgba(0, 0, 0, 0.55);
+  }
+
+  html {
+    background-color: rgb(var(--bg));
+    color: rgb(var(--ink));
+    font-family: Inter, system-ui, sans-serif;
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: rgb(var(--bg));
+    color: rgb(var(--ink));
+  }
+
+  ::selection {
+    background: rgb(var(--accent) / 0.18);
+    color: rgb(var(--ink));
+  }
+}
+
+@layer utilities {
+  /* Scoped dark slate blueprint surface for technical consoles & architecture mockups */
+  .console-surface {
+    --bg: 17 23 32;
+    --bg-deep: 12 16 23;
+    --bg-alt: 22 29 40;
+    --surface: 26 34 46;
+    --surface-soft: 32 42 56;
+    --ink: 242 240 235;
+    --ink-muted: 176 185 198;
+    --ink-subtle: 126 138 156;
+    --accent: 52 211 153;
+    --accent-bright: 16 185 129;
+    --brass: 226 168 91;
+    --hairline: rgba(242, 240, 235, 0.09);
+    --hairline-strong: rgba(242, 240, 235, 0.18);
+    --grid-line: rgba(242, 240, 235, 0.045);
+    --dot-color: rgba(242, 240, 235, 0.13);
+    color: rgb(var(--ink));
+    background-color: rgb(var(--bg));
+    box-shadow: var(--shadow-console);
+  }
+
+  .bg-arch-grid {
+    background-image:
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  .bg-arch-dots {
+    background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .mask-radial-fade {
+    mask-image: radial-gradient(ellipse 82% 68% at 50% 28%, black 35%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 82% 68% at 50% 28%, black 35%, transparent 100%);
+  }
+
+  .font-editorial {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .surface-panel {
+    color: rgb(var(--ink));
+    background-color: rgb(var(--surface));
+    border: 1px solid var(--hairline);
+    box-shadow: var(--shadow-editorial);
+  }
+
+  .section-index {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgb(var(--ink-subtle));
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgb(var(--bg));
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--hairline-strong);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--ink-subtle) / 0.55);
+}
